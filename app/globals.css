@@ -16,7 +16,7 @@
 
   /* Layout: page width, side gutter and the main breakpoint of the design */
   --container-page: 90rem; /* 1440px → max-w-page */
-  --spacing-gutter: clamp(20px, 3.5vw, 50px); /* → px-gutter */
+  --spacing-gutter: clamp(16px, 2vw, 28px); /* → px-gutter */
   --breakpoint-desktop: 56.25rem; /* 900px → desktop: */
 
   /* Entrance animations (run once on load) → animate-rise, animate-pop, … */

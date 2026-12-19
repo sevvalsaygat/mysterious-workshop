@@ -14,7 +14,7 @@ const Hero: React.FC = () => {
     <section className={cn("bg-espresso text-cream", styles.hero)}>
       {/* The vase falls inside this box and stops at its bottom edge (the shelf) */}
       <div className={cn("relative", styles.drop)}>
-        <div className="relative z-2 mx-auto max-w-page px-gutter pt-[clamp(40px,6vw,96px)]">
+        <div className="relative z-3 mx-auto max-w-page px-gutter pt-[clamp(40px,6vw,96px)]">
           <h1
             className={cn(
               "grid grid-cols-[1fr_auto_1fr] items-center font-serif leading-none font-light tracking-[-0.03em]",
@@ -39,7 +39,7 @@ const Hero: React.FC = () => {
         <div
           aria-hidden="true"
           className={cn(
-            "pointer-events-none relative z-1 mx-auto h-0 max-w-page px-gutter",
+            "pointer-events-none relative z-2 mx-auto h-0 max-w-page px-gutter",
             styles.vaseLayer,
           )}
         >
@@ -65,15 +65,16 @@ const Hero: React.FC = () => {
         </div>
 
         <div className="relative mx-auto flow-root max-w-page px-gutter">
+          {/* Above the photo (the drop runs onto it), below the falling vase */}
           {/* On phones the texts start 12px lower, clear of the "y" in the logo; the 88px line keeps the row height */}
-          <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-6 text-[clamp(15px,1.5vw,22px)]">
+          <div className="relative z-1 grid grid-cols-[1fr_auto_1fr] items-start gap-6 text-[clamp(15px,1.5vw,22px)]">
             <span className="animate-rise-2 max-desktop:pt-3">
               Seramik atölyesi
             </span>
-            <span
-              aria-hidden="true"
-              className="h-22 w-px origin-top animate-draw bg-cream/35"
-            />
+            <span aria-hidden="true" className="relative h-22 w-px">
+              <span className="absolute inset-0 origin-top animate-draw bg-cream/35" />
+              <span className={styles.drip} />
+            </span>
             <span className="animate-rise-2 text-right max-desktop:pt-3">
               Kurslar · El yapımı ürünler
             </span>
@@ -87,12 +88,12 @@ const Hero: React.FC = () => {
           >
             <Image
               src={heroImage}
-              alt="Güneş alan krem sıva duvarın önünde alçak bir raf; rafta yan yana dizilmiş, aynı biçimde, farklı boy ve renklerde vazolar; duvara yaprak gölgeleri düşüyor"
+              alt="Koyu, sıcak tonlu bir atölye duvarının önünde alçak bir raf; rafta yan yana dizilmiş, aynı biçimde, farklı boy ve renklerde vazolar; duvara yumuşak bir ışık düşüyor"
               fill
               priority
               placeholder="blur"
-              sizes="(min-width: 1440px) 1340px, 94vw"
-              className="object-cover"
+              sizes="(min-width: 1440px) 1384px, 96vw"
+              className="object-cover object-bottom"
             />
             <Image
               src={vaseShadowImage}

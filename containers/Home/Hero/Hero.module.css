@@ -1,4 +1,21 @@
 /*
+ * Progress of the fall, 0 → 1. --p is the target, driven by the scroll position;
+ * --ps is each layer's own copy that follows --p with a transition. Registered as
+ * numbers, because the browser can only animate custom properties whose type it knows.
+ */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --ps {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/*
  * The vase sits between the two words of the giant logo, behind the letters.
  * On scroll it falls onto the empty spot on the shelf in the photo and stays there.
  * Every size is a multiple of the logo font size (--fs), so it all scales together.
@@ -6,28 +23,35 @@
  */
 .hero {
   --fs: clamp(64px, 14vw, 210px);
-  --pad: clamp(20px, 3.5vw, 50px); /* same as px-gutter */
-  --pw: calc(min(100vw, 1440px) - 2 * var(--pad)); /* photo width */
-  --ratio: 0.4375; /* photo height / width: 16/7 */
-  --shelf: calc(
-    0.815 * var(--ratio) * var(--pw)
-  ); /* photo top → shelf (81.5% down) */
+  /* photo width: page width minus the side gutters, both read from the theme */
+  --pw: calc(min(100vw, var(--container-page)) - 2 * var(--spacing-gutter));
+  /*
+   * Photo height / width: 16/10, the same as the image, so nothing is cropped.
+   * The dark studio wall fades into the page background at the edges.
+   */
+  --ratio: 0.625;
+  /* shelf → photo bottom: 12.93% of the image height (0.1293 × 0.625 = 0.0809) */
+  --below: calc(0.0809 * var(--pw));
+  /* photo top → shelf (where the vases stand) */
+  --shelf: calc(var(--ratio) * var(--pw) - var(--below));
   /* screen height the vase falls at */
   --top: clamp(200px, calc(130px + 14vw), 340px);
-  --lift: 0px; /* extra drop so the whole photo is on screen when the vase lands */
+  /* extra drop so the shelf and all the vases are on screen when the vase lands */
+  --lift: 0px;
   --fall: calc(0.1385 * var(--fs) + 88px + var(--shelf) - var(--lift));
-  --d: calc(
-    0.185 * var(--ratio) * var(--pw) - 0.1385 * var(--fs) + var(--lift)
-  );
-  /* Ease-in-out curve: translate(p) = A·p² − B·p³ (starts at rest, lands moving with the shelf) */
-  --descent-a: calc(3 * var(--lift) + var(--fall));
-  --descent-b: calc(var(--fall) + 2 * var(--lift));
+  --d: calc(var(--below) - 0.1385 * var(--fs) + var(--lift));
 }
 
-/* Taller on phones (16/9): the photo is less of a strip and the vase matches its neighbours */
-@media (width < 56.25rem) {
+/*
+ * Below 457px the logo stops shrinking (--fs is capped at 64px), so the vase would look
+ * ~20% bigger than its neighbours. A taller box (3/4) crops only the sides of the photo
+ * (object-cover), showing it at 1.2 × the width, which scales it up to the vase.
+ * The photo is then scaled by height, so the part below the shelf is 12.93% of the box.
+ */
+@media (width < 28.5rem) {
   .hero {
-    --ratio: 0.5625;
+    --ratio: 0.75;
+    --below: calc(0.1293 * var(--ratio) * var(--pw));
   }
 }
 
@@ -53,12 +77,27 @@
   filter: brightness(0.78);
 }
 
-/* Shadow on the shelf and leaf shadow on the vase: only shown while the effect runs */
+/* A small drop of glaze that runs down the line under the logo and fades on the wall */
+.drip {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--color-terracotta);
+  box-shadow: 0 0 8px rgb(169 71 42 / 0.6);
+  opacity: 0; /* stays invisible when animations are off */
+  animation: drip 2.8s cubic-bezier(0.55, 0, 0.75, 0.4) 1.6s infinite;
+}
+
+/* Shadow on the shelf and the light layer on the vase: only shown while the effect runs */
 .vaseShadow {
   display: none;
   position: absolute;
   left: calc(50% - 1.0419 * var(--fs));
-  top: calc(81.5% - 1.6404 * var(--fs));
+  top: calc(100% - var(--below) - 1.6404 * var(--fs));
   width: calc(2.7792 * var(--fs));
   max-width: none;
   height: auto;
@@ -72,16 +111,28 @@
    who have not asked for less motion. Otherwise the vase simply stays in the title. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    /*
+     * When the vase lands, the photo's bottom edge is 24px above the bottom of the screen,
+     * so the shelf and every vase are visible. On a screen taller than the photo, the
+     * photo's top edge stays 24px below the top of the screen instead (the smaller one wins).
+     */
     .hero {
       --lift: max(
         0px,
-        calc(var(--shelf) + 24px - var(--top) + 0.1385 * var(--fs))
+        calc(
+          min(var(--shelf) + 24px, 100svh - 24px - var(--below)) - var(--top) +
+            0.1385 * var(--fs)
+        )
       );
     }
 
-    /* Lets the vase see the timeline of the marker under the photo */
+    /* Scrolling only moves the target: --p goes 0 → 1 over the length of the fall.
+       timeline-scope lets this box use the timeline of the marker under the photo. */
     .drop {
       timeline-scope: --ground;
+      animation: fallProgress linear both;
+      animation-timeline: --ground;
+      animation-range: entry calc(-1 * var(--fall)) entry 0px;
     }
 
     /* Stays at --top on screen while the page scrolls up under it */
@@ -105,112 +156,69 @@
       view-timeline-inset: 0px calc(100% - var(--top));
     }
 
-    /* Two animations on separate properties: rotate straightens, translate eases down */
+    /* Each layer follows the target in ~0.9s, so a fast scroll never slams the vase down */
+    .vase,
+    .vaseImage,
+    .vaseShadow,
+    .vaseDapple {
+      --ps: var(--p);
+      transition: --ps 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /*
+     * Upright by 80% of the way. The drop eases in and out (3p² − 2p³) and never goes past
+     * --lift, so the vase cannot sink into the shelf while it catches up after a fast scroll.
+     */
     .vase {
-      animation:
-        tilt ease-in-out both,
-        descend linear both;
-      animation-timeline: --ground, --ground;
-      animation-range: entry calc(-1 * var(--fall)) entry 0px;
+      rotate: calc(-10deg * (1 - min(var(--ps) / 0.8, 1)));
+      translate: 0
+        calc(var(--lift) * var(--ps) * var(--ps) * (3 - 2 * var(--ps)));
     }
 
+    /* Full brightness just before touchdown */
     .vaseImage {
-      animation: brighten linear both;
-      animation-timeline: --ground;
-      animation-range: entry calc(-1 * var(--fall)) entry -30px;
+      filter: brightness(calc(0.78 + 0.22 * min(var(--ps) * 1.08, 1)));
     }
 
+    /* Last 30% of the fall: faint at first, full at touchdown */
     .vaseShadow {
       display: block;
-      animation: shadow linear both;
-      animation-timeline: --ground;
-      animation-range: entry calc(-0.3 * var(--fall)) entry 0px;
+      opacity: calc(
+        0.35 * clamp(0, (var(--ps) - 0.7) / 0.18, 1) + 0.65 *
+          clamp(0, (var(--ps) - 0.88) / 0.12, 1)
+      );
     }
 
+    /* Last 45% of the fall */
     .vaseDapple {
       display: block;
-      animation: dapple linear both;
-      animation-timeline: --ground;
-      animation-range: entry calc(-0.45 * var(--fall)) entry 0px;
+      opacity: clamp(0, (var(--ps) - 0.55) / 0.45, 1);
     }
   }
 }
 
-/* Straightens up by 80% of the way, no bounce */
-@keyframes tilt {
-  0% {
-    rotate: -10deg;
+@keyframes fallProgress {
+  from {
+    --p: 0;
   }
-  80%,
-  100% {
-    rotate: 0deg;
-  }
-}
-
-/*
- * Leaves the title slowly, speeds up, then slows down again: at touchdown its speed on
- * screen equals the page's, so it lands on the shelf and scrolls on with it without a jolt.
- * The curve A·p² − B·p³ is sampled at every 12.5% (p = progress of the fall),
- * with extra points near the end.
- */
-@keyframes descend {
-  0% {
-    translate: 0 0;
-  }
-  /* values: A·p² − B·p³ */
-  12.5% {
-    translate: 0 calc(var(--descent-a) * 0.015625 - var(--descent-b) * 0.001953);
-  }
-  25% {
-    translate: 0 calc(var(--descent-a) * 0.0625 - var(--descent-b) * 0.015625);
-  }
-  37.5% {
-    translate: 0 calc(var(--descent-a) * 0.140625 - var(--descent-b) * 0.052734);
-  }
-  50% {
-    translate: 0 calc(var(--descent-a) * 0.25 - var(--descent-b) * 0.125);
-  }
-  62.5% {
-    translate: 0 calc(var(--descent-a) * 0.390625 - var(--descent-b) * 0.244141);
-  }
-  75% {
-    translate: 0 calc(var(--descent-a) * 0.5625 - var(--descent-b) * 0.421875);
-  }
-  87.5% {
-    translate: 0 calc(var(--descent-a) * 0.765625 - var(--descent-b) * 0.669922);
-  }
-  /* Two extra points just before touchdown, where the speed matters most */
-  95% {
-    translate: 0 calc(var(--descent-a) * 0.9025 - var(--descent-b) * 0.857375);
-  }
-  98.5% {
-    translate: 0 calc(var(--descent-a) * 0.970225 - var(--descent-b) * 0.955672);
-  }
-  100% {
-    translate: 0 var(--lift);
-  }
-}
-
-@keyframes brighten {
   to {
-    filter: brightness(1);
+    --p: 1;
   }
 }
 
-@keyframes shadow {
+@keyframes drip {
   0% {
     opacity: 0;
+    transform: translateY(0);
   }
-  60% {
-    opacity: 0.35;
-  }
-  100% {
+  12% {
     opacity: 1;
   }
-}
-
-@keyframes dapple {
-  from {
+  70% {
+    opacity: 1;
+  }
+  100% {
     opacity: 0;
+    transform: translateY(calc(88px + min(142px, 10vw)));
   }
 }

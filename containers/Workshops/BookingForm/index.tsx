@@ -1,10 +1,11 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState } from "react";
 
 import { requestBooking, type BookingState } from "@app/actions/booking";
 import Button from "@app/components/Button";
 import Form from "@app/components/Form";
+import { useFocusFirstError } from "@app/lib/useFocusFirstError";
 import type { WorkshopGroup } from "@app/types";
 
 type BookingFormPropTypes = {
@@ -24,44 +25,12 @@ const BookingForm: React.FC<BookingFormPropTypes> = ({
     requestBooking.bind(null, slug),
     INITIAL_STATE,
   );
-  const formRef = useRef<HTMLFormElement>(null);
-  const successRef = useRef<HTMLDivElement>(null);
+  const formRef = useFocusFirstError(state);
   const { errors, values } = state;
   const selected = values.group || groups.find((group) => !group.isFull)?.id;
 
-  // Take keyboard and screen reader users to the first problem, or to the result.
-  useEffect(() => {
-    if (state.status === "error") {
-      formRef.current
-        ?.querySelector<HTMLElement>(
-          "[aria-invalid=true], [data-invalid=true]:enabled",
-        )
-        ?.focus();
-    }
-    if (state.status === "success") successRef.current?.focus();
-  }, [state]);
-
   if (state.status === "success") {
-    return (
-      <div
-        ref={successRef}
-        tabIndex={-1}
-        role="status"
-        className="flex flex-col gap-4 outline-none"
-      >
-        <h2
-          id="booking-title"
-          className="font-serif text-[clamp(30px,2.8vw,40px)] leading-[1.1] font-light"
-        >
-          Teşekkürler!
-        </h2>
-        <p className="leading-[1.65] text-cream-dim">{state.message}</p>
-        <p className="border-t border-cream/20 pt-4 text-[13px] leading-[1.6] text-muted-light">
-          Sırlı Atölye hayali bir marka, bu site bir portfolyo projesi.
-          Bilgilerin kaydedilmedi ve kimseye gönderilmedi.
-        </p>
-      </div>
-    );
+    return <Form.Success id="booking-title" message={state.message ?? ""} />;
   }
 
   return (

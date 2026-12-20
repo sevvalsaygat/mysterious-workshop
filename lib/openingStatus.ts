@@ -39,7 +39,7 @@ const toMinutes = (time: string) => {
 };
 
 // Day of week and minutes since midnight in Istanbul, wherever the visitor is.
-const getIstanbulTime = (date: Date) => {
+export const getIstanbulTime = (date: Date) => {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: TIME_ZONE,
     weekday: "short",

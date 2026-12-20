@@ -3,6 +3,7 @@ type TextareaPropTypes = {
   label: string;
   rows?: number;
   placeholder?: string;
+  required?: boolean;
   defaultValue?: string;
   error?: string;
 };
@@ -12,6 +13,7 @@ const Textarea: React.FC<TextareaPropTypes> = ({
   label,
   rows = 2,
   placeholder,
+  required,
   defaultValue,
   error,
 }) => {
@@ -25,6 +27,7 @@ const Textarea: React.FC<TextareaPropTypes> = ({
         name={name}
         rows={rows}
         placeholder={placeholder}
+        required={required}
         defaultValue={defaultValue}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}

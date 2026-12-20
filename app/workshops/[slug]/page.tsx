@@ -35,6 +35,7 @@ const WorkshopPage = async ({ params }: WorkshopPagePropTypes) => {
           <Workshops.Booking workshop={workshop} />
         </div>
       </section>
+      <Workshops.Others currentSlug={workshop.slug} />
     </>
   );
 };

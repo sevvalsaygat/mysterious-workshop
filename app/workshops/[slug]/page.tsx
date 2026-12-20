@@ -18,7 +18,9 @@ export const generateMetadata = async ({
 }: WorkshopPagePropTypes): Promise<Metadata> => {
   const workshop = findWorkshop((await params).slug);
 
-  return { title: workshop?.name, description: workshop?.summary };
+  if (!workshop) return { title: "Sayfa bulunamadı" };
+
+  return { title: workshop.name, description: workshop.summary };
 };
 
 const WorkshopPage = async ({ params }: WorkshopPagePropTypes) => {

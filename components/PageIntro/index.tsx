@@ -2,8 +2,9 @@ type PageIntroPropTypes = {
   label: React.ReactNode; // left of the top line: "(Atölyeler)" or a back link
   note: string; // right of the top line
   title: string;
-  titleEnd?: string; // second, indented line of the title
+  titleEnd?: React.ReactNode; // second, indented line of the title
   lead: string;
+  actions?: React.ReactNode; // buttons under the text
   children?: React.ReactNode;
 };
 
@@ -14,6 +15,7 @@ const PageIntro: React.FC<PageIntroPropTypes> = ({
   title,
   titleEnd,
   lead,
+  actions,
   children,
 }) => {
   return (
@@ -34,6 +36,11 @@ const PageIntro: React.FC<PageIntroPropTypes> = ({
           <p className="max-w-135 animate-rise-1 text-[17px] leading-[1.65] text-cream-dim desktop:col-start-2">
             {lead}
           </p>
+          {actions && (
+            <div className="mt-6 flex animate-rise-1 flex-wrap gap-3 desktop:col-start-2">
+              {actions}
+            </div>
+          )}
         </div>
 
         {children}

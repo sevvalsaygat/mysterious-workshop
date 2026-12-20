@@ -18,7 +18,14 @@ export type Workshop = {
   price: number; // per person, in Turkish lira
   summary: string;
   image: StaticImageData;
+  wideImage?: StaticImageData; // 21/9 photo of the detail page; falls back to image
   imageAlt: string;
+  program: {
+    title: string;
+    steps: { when: string; title: string; text: string }[];
+  };
+  included: string[];
+  preparation: string[];
 };
 
 export type Product = {

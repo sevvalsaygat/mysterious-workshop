@@ -21,6 +21,8 @@ const WorkshopsPage: React.FC = () => {
         lead="Başlangıç seviyesinden sır tekniklerine kadar dört kurs. Gruplar en fazla 8 kişiyle sınırlı; kil, ekipman ve fırınlama ücrete dahil."
       />
       <Workshops.List />
+      <Workshops.Process />
+      <Workshops.Faq />
     </>
   );
 };

@@ -41,7 +41,8 @@ export type WorkshopGroup = {
 export type Product = {
   slug: string;
   name: string;
-  type: "Kase" | "Kupa" | "Tabak" | "Vazo";
+  type: "Kase" | "Kupa" | "Fincan" | "Tabak" | "Vazo"; // shown on the card
+  category: "bowl" | "cup" | "plate" | "vase"; // used by the filter
   size: string; // "Ø 14 cm", "300 ml"
   image: StaticImageData;
 };

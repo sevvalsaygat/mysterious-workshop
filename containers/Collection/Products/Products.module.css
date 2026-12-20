@@ -1,0 +1,10 @@
+/* Filter without JS: when a category is checked, products of the other categories hide */
+.products:has([value="bowl"]:checked)
+  [data-category]:not([data-category="bowl"]),
+.products:has([value="cup"]:checked) [data-category]:not([data-category="cup"]),
+.products:has([value="plate"]:checked)
+  [data-category]:not([data-category="plate"]),
+.products:has([value="vase"]:checked)
+  [data-category]:not([data-category="vase"]) {
+  display: none;
+}

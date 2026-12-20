@@ -4,6 +4,7 @@ import cn from "classnames";
 
 type ButtonPropTypes = {
   title: string;
+  ariaLabel?: string; // when the visible title alone is ambiguous (repeated in a list)
   href?: string;
   type?: "button" | "submit";
   variant?: "outline-light" | "outline-dark" | "terracotta";
@@ -32,6 +33,7 @@ const SIZE_CLASSES = {
 
 const Button: React.FC<ButtonPropTypes> = ({
   title,
+  ariaLabel,
   href,
   type = "button",
   variant = "outline-dark",
@@ -64,7 +66,7 @@ const Button: React.FC<ButtonPropTypes> = ({
 
   if (href) {
     return (
-      <Link href={href} className={classes}>
+      <Link href={href} aria-label={ariaLabel} className={classes}>
         {content}
       </Link>
     );
@@ -73,6 +75,7 @@ const Button: React.FC<ButtonPropTypes> = ({
   return (
     <button
       type={type}
+      aria-label={ariaLabel}
       className={classes}
       popoverTarget={popoverTarget}
       popoverTargetAction={popoverTargetAction}

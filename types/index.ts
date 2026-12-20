@@ -12,7 +12,13 @@ export type Workshop = {
   level: string; // "Başlangıç", or an age range for kids
   duration: string; // "4 hafta", "tek gün"
   rhythm: string; // "haftada bir akşam", "4 saat"
+  length: string; // full sentence for the facts list: "4 hafta, haftada bir"
+  schedule: string; // "Çarşamba 18.00 – 20.00"
+  capacity: string; // "8 kişi", "8 çocuk"
   price: number; // per person, in Turkish lira
+  summary: string;
+  image: StaticImageData;
+  imageAlt: string;
 };
 
 export type Product = {

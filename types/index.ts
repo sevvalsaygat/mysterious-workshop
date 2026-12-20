@@ -15,6 +15,9 @@ export type Workshop = {
   length: string; // full sentence for the facts list: "4 hafta, haftada bir"
   schedule: string; // "Çarşamba 18.00 – 20.00"
   capacity: string; // "8 kişi", "8 çocuk"
+  seats: number;
+  weekday: number; // groups start on the first such day of the month (0 = Sunday)
+  sessions: number; // 4 = four weeks in a row, 1 = a single day
   price: number; // per person, in Turkish lira
   summary: string;
   image: StaticImageData;
@@ -26,6 +29,13 @@ export type Workshop = {
   };
   included: string[];
   preparation: string[];
+};
+
+export type WorkshopGroup = {
+  id: string; // start date: "2027-01-06"
+  title: string; // "6 Ocak'ta başlıyor"
+  detail: string; // "4 çarşamba · 3 yer kaldı"
+  isFull: boolean;
 };
 
 export type Product = {

@@ -32,6 +32,7 @@ const WorkshopPage = async ({ params }: WorkshopPagePropTypes) => {
       <section className="bg-cream text-earth">
         <div className="mx-auto grid max-w-page items-start gap-x-[clamp(40px,5vw,88px)] gap-y-14 px-gutter py-[clamp(72px,9vw,128px)] desktop:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
           <Workshops.Program workshop={workshop} />
+          <Workshops.Booking workshop={workshop} />
         </div>
       </section>
     </>

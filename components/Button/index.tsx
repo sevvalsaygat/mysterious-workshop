@@ -7,6 +7,7 @@ type ButtonPropTypes = {
   ariaLabel?: string; // when the visible title alone is ambiguous (repeated in a list)
   href?: string;
   type?: "button" | "submit";
+  disabled?: boolean;
   variant?: "outline-light" | "outline-dark" | "terracotta";
   size?: "sm" | "md" | "lg";
   arrow?: boolean;
@@ -36,6 +37,7 @@ const Button: React.FC<ButtonPropTypes> = ({
   ariaLabel,
   href,
   type = "button",
+  disabled,
   variant = "outline-dark",
   size = "md",
   arrow = true,
@@ -75,6 +77,7 @@ const Button: React.FC<ButtonPropTypes> = ({
   return (
     <button
       type={type}
+      disabled={disabled}
       aria-label={ariaLabel}
       className={classes}
       popoverTarget={popoverTarget}

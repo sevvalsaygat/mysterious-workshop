@@ -16,6 +16,9 @@ export const WORKSHOPS: Workshop[] = [
     length: "4 hafta, haftada bir",
     schedule: "Çarşamba 18.00 – 20.00",
     capacity: "8 kişi",
+    seats: 8,
+    weekday: 3,
+    sessions: 4,
     price: 7500,
     summary:
       "Çarkla ilk kez çalışacaklar için. Kili merkezleme, kase ve kupa çekme tekniklerini öğreniyor; kurs sonunda kendi parçalarını teslim alıyorsun.",
@@ -68,6 +71,9 @@ export const WORKSHOPS: Workshop[] = [
     length: "3 hafta, haftada bir",
     schedule: "Cumartesi 10.00 – 12.30",
     capacity: "8 kişi",
+    seats: 8,
+    weekday: 6,
+    sessions: 3,
     price: 5400,
     summary:
       "Çark kullanmadan, sucuk ve plaka teknikleriyle elde şekillendirme. Tabak, küçük kaplar ve kendi tasarladığın bir parça üzerinde çalışıyoruz.",
@@ -114,6 +120,9 @@ export const WORKSHOPS: Workshop[] = [
     length: "Tek gün, 4 saat",
     schedule: "Ayın ilk cumartesisi 14.00 – 18.00",
     capacity: "6 kişi",
+    seats: 6,
+    weekday: 6,
+    sessions: 1,
     price: 2400,
     summary:
       "Bisküvi pişirimi yapılmış parçalar üzerinde sır uygulama, renk katmanlama ve daldırma teknikleri. Kendi bisküvi parçalarını da getirebilirsin.",
@@ -160,6 +169,9 @@ export const WORKSHOPS: Workshop[] = [
     length: "Tek gün, 2 saat",
     schedule: "Cuma 16.00 – 18.00",
     capacity: "8 çocuk",
+    seats: 8,
+    weekday: 5,
+    sessions: 1,
     price: 1200,
     summary:
       "Temel elle şekillendirme teknikleriyle çocuklar kendi kaselerini ve küçük figürlerini yapıyor. Parçalar fırınlandıktan sonra teslim ediliyor.",

@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import cn from "classnames";
 
+import { Form } from "@app/components";
 import { PRODUCT_CATEGORIES, PRODUCTS } from "@app/data";
 
 import styles from "./Products.module.css";
@@ -14,24 +15,13 @@ const Products: React.FC = () => {
     <section className={cn("bg-cream text-earth", styles.products)}>
       <div className="mx-auto flex max-w-page flex-col gap-[clamp(32px,4vw,48px)] px-gutter py-[clamp(72px,9vw,128px)]">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <fieldset className="flex min-w-0 flex-wrap gap-2.5">
-            <legend className="sr-only">Kategoriye göre süz</legend>
-            {FILTERS.map((filter) => (
-              <label
-                key={filter.value}
-                className="relative cursor-pointer rounded-full border border-earth/35 px-4.5 py-2.5 text-sm transition-colors duration-250 has-checked:border-earth has-checked:bg-earth has-checked:text-cream has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-terracotta"
-              >
-                <input
-                  type="radio"
-                  name="category"
-                  value={filter.value}
-                  defaultChecked={filter.value === "all"}
-                  className="sr-only"
-                />
-                {filter.label}
-              </label>
-            ))}
-          </fieldset>
+          <Form.Chips
+            name="category"
+            legend="Kategoriye göre süz"
+            hideLegend
+            options={FILTERS}
+            defaultValue="all"
+          />
           <p className="text-sm text-muted">Fiyat ve stok için ürünü sor.</p>
         </div>
 

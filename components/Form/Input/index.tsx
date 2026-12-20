@@ -5,6 +5,7 @@ type InputPropTypes = {
   autoComplete?: string;
   required?: boolean;
   defaultValue?: string;
+  hint?: string;
   error?: string;
 };
 
@@ -16,6 +17,7 @@ const Input: React.FC<InputPropTypes> = ({
   autoComplete,
   required,
   defaultValue,
+  hint,
   error,
 }) => {
   return (
@@ -31,9 +33,16 @@ const Input: React.FC<InputPropTypes> = ({
         required={required}
         defaultValue={defaultValue}
         aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${name}-error` : undefined}
+        aria-describedby={
+          error ? `${name}-error` : hint ? `${name}-hint` : undefined
+        }
         className="border-b border-current/40 bg-transparent py-2.5 focus:border-current focus:shadow-[0_1px_0_currentColor] focus:outline-none aria-invalid:border-current"
       />
+      {hint && !error && (
+        <p id={`${name}-hint`} className="text-[13px] text-current/80">
+          {hint}
+        </p>
+      )}
       {error && (
         <p id={`${name}-error`} className="text-[13px] font-semibold">
           {error}

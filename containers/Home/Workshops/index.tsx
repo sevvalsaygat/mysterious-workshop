@@ -1,9 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 
-import Button from "@app/components/Button";
+import { Button, WorkshopRows } from "@app/components";
 import { WORKSHOPS } from "@app/data";
-import { formatPrice } from "@app/lib/format";
 
 import workshopImage from "@/public/images/atolye-masasi.webp";
 
@@ -40,42 +38,7 @@ const Workshops: React.FC = () => {
             </figcaption>
           </figure>
 
-          <ol
-            aria-label="Atölyeler"
-            className="flex flex-col border-t border-earth/25"
-          >
-            {WORKSHOPS.map((workshop) => (
-              <li
-                key={workshop.slug}
-                className="flex flex-1 border-b border-earth/25"
-              >
-                <Link
-                  href={`/workshops/${workshop.slug}`}
-                  className="group grid flex-1 grid-cols-[minmax(0,1fr)_auto_44px] items-center gap-x-6 gap-y-2 py-5.5 max-[560px]:grid-cols-[minmax(0,1fr)_44px]"
-                >
-                  <span className="flex flex-col gap-1.5 transition-transform duration-400 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:translate-x-2 group-focus-visible:translate-x-2">
-                    <span className="font-serif text-[clamp(24px,2.3vw,34px)] leading-[1.1]">
-                      {workshop.name}
-                    </span>
-                    <span className="text-sm text-muted">
-                      {workshop.level} · {workshop.duration} · {workshop.rhythm}
-                    </span>
-                  </span>
-
-                  <span className="text-[15px] font-bold whitespace-nowrap max-[560px]:col-start-1 max-[560px]:row-start-2">
-                    {formatPrice(workshop.price)}
-                  </span>
-
-                  <span
-                    aria-hidden="true"
-                    className="grid size-11 place-items-center rounded-full border border-earth/35 text-[15px] transition-colors duration-300 group-hover:border-terracotta group-hover:bg-terracotta group-hover:text-white group-focus-visible:border-terracotta group-focus-visible:bg-terracotta group-focus-visible:text-white max-[560px]:col-start-2 max-[560px]:row-span-2 max-[560px]:row-start-1"
-                  >
-                    ↗
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <WorkshopRows label="Atölyeler" workshops={WORKSHOPS} />
         </div>
       </div>
     </section>

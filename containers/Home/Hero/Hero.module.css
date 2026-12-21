@@ -18,41 +18,32 @@
 /*
  * The vase sits between the two words of the giant logo, behind the letters.
  * On scroll it falls onto the empty spot on the shelf in the photo and stays there.
- * Every size is a multiple of the logo font size (--fs), so it all scales together.
- * Measured on Fraunces 300: the baseline is 0.1385em above the bottom of the line box.
+ * The vase is the cream vase cut out of the photo, so when it lands the photo looks
+ * whole again. Its sizes are multiples of --vs, set by its empty spot in the photo
+ * (15.04% of the photo width), so it fits the spot exactly on every screen. In the
+ * title this is about the logo font size (--fs), which is only used for the letters.
  */
 .hero {
   --fs: clamp(64px, 14vw, 210px);
   /* photo width: page width minus the side gutters, both read from the theme */
   --pw: calc(min(100vw, var(--container-page)) - 2 * var(--spacing-gutter));
-  /*
-   * Photo height / width: 16/10, the same as the image, so nothing is cropped.
-   * The dark studio wall fades into the page background at the edges.
-   */
+  --vs: calc(0.1504 * var(--pw));
+  /* Photo height / width: 16/10, the same as the image, so nothing is cropped */
   --ratio: 0.625;
-  /* shelf → photo bottom: 12.93% of the image height (0.1293 × 0.625 = 0.0809) */
+  /* counter → photo bottom: 12.94% of the image height (0.1294 × 0.625 = 0.0809) */
   --below: calc(0.0809 * var(--pw));
-  /* photo top → shelf (where the vases stand) */
+  /* photo top → counter (where the vases stand) */
   --shelf: calc(var(--ratio) * var(--pw) - var(--below));
   /* screen height the vase falls at */
   --top: clamp(200px, calc(130px + 14vw), 340px);
-  /* extra drop so the shelf and all the vases are on screen when the vase lands */
+  /* extra drop so the counter and all the vases are on screen when the vase lands */
   --lift: 0px;
-  --fall: calc(0.1385 * var(--fs) + 88px + var(--shelf) - var(--lift));
-  --d: calc(var(--below) - 0.1385 * var(--fs) + var(--lift));
-}
-
-/*
- * Below 457px the logo stops shrinking (--fs is capped at 64px), so the vase would look
- * ~20% bigger than its neighbours. A taller box (3/4) crops only the sides of the photo
- * (object-cover), showing it at 1.2 × the width, which scales it up to the vase.
- * The photo is then scaled by height, so the part below the shelf is 12.93% of the box.
- */
-@media (width < 28.5rem) {
-  .hero {
-    --ratio: 0.75;
-    --below: calc(0.1293 * var(--ratio) * var(--pw));
-  }
+  /*
+   * The vase hangs 0.31 × vs below the logo layer (see .vase), so it has that much
+   * less to fall and the section ends that much lower.
+   */
+  --fall: calc(88px - 0.31 * var(--vs) + var(--shelf) - var(--lift));
+  --d: calc(var(--below) + 0.31 * var(--vs) + var(--lift));
 }
 
 .title {
@@ -63,11 +54,13 @@
   aspect-ratio: 1 / var(--ratio);
 }
 
+/* The new vase is taller: it hangs a little lower, so its top stays where it was
+   and its foot stays clear of the photo's top edge */
 .vase {
   position: absolute;
-  bottom: calc(0.1385 * var(--fs)); /* base of the vase on the baseline */
-  left: calc(50% - 0.6955 * var(--fs)); /* centred: half of the width */
-  width: calc(1.391 * var(--fs));
+  bottom: calc(-0.31 * var(--vs));
+  left: calc(50% - 0.6955 * var(--vs)); /* centred: half of the width */
+  width: calc(1.391 * var(--vs));
   rotate: -10deg;
   transform-origin: 50% 100%;
 }
@@ -92,19 +85,16 @@
   animation: drip 2.8s cubic-bezier(0.55, 0, 0.75, 0.4) 1.6s infinite;
 }
 
-/* Shadow on the shelf and the light layer on the vase: only shown while the effect runs */
+/* The vase's real shadow from the photo, on the counter (87.06% of the photo height).
+   Only shown while the effect runs. */
 .vaseShadow {
   display: none;
   position: absolute;
-  left: calc(50% - 1.0419 * var(--fs));
-  top: calc(100% - var(--below) - 1.6404 * var(--fs));
-  width: calc(2.7792 * var(--fs));
+  left: calc(50% - 0.5126 * var(--vs));
+  top: calc(87.06% - 0.3658 * var(--vs));
+  width: calc(1.294 * var(--vs));
   max-width: none;
   height: auto;
-}
-
-.vaseDapple {
-  display: none;
 }
 
 /* The falling effect: scroll-driven CSS only, for browsers that support it and visitors
@@ -120,8 +110,8 @@
       --lift: max(
         0px,
         calc(
-          min(var(--shelf) + 24px, 100svh - 24px - var(--below)) - var(--top) +
-            0.1385 * var(--fs)
+          min(var(--shelf) + 24px, 100svh - 24px - var(--below)) - var(--top) -
+            0.31 * var(--vs)
         )
       );
     }
@@ -159,8 +149,7 @@
     /* Each layer follows the target in ~0.9s, so a fast scroll never slams the vase down */
     .vase,
     .vaseImage,
-    .vaseShadow,
-    .vaseDapple {
+    .vaseShadow {
       --ps: var(--p);
       transition: --ps 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
@@ -187,12 +176,6 @@
         0.35 * clamp(0, (var(--ps) - 0.7) / 0.18, 1) + 0.65 *
           clamp(0, (var(--ps) - 0.88) / 0.12, 1)
       );
-    }
-
-    /* Last 45% of the fall */
-    .vaseDapple {
-      display: block;
-      opacity: clamp(0, (var(--ps) - 0.55) / 0.45, 1);
     }
   }
 }

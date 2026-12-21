@@ -5,7 +5,6 @@ import cn from "classnames";
 import heroImage from "@/public/images/hero-raf-vazolar.webp";
 import vaseShadowImage from "@/public/images/vazo-golgesi.webp";
 import vaseImage from "@/public/images/vazo-temiz.webp";
-import vaseDappleImage from "@/public/images/vazo-yaprak-golgesi.webp";
 
 import styles from "./Hero.module.css";
 
@@ -51,15 +50,6 @@ const Hero: React.FC = () => {
                 sizes="300px"
                 className={cn("block h-auto w-full", styles.vaseImage)}
               />
-              <Image
-                src={vaseDappleImage}
-                alt=""
-                sizes="300px"
-                className={cn(
-                  "absolute top-0 left-0 h-auto w-full",
-                  styles.vaseDapple,
-                )}
-              />
             </div>
           </div>
         </div>
@@ -88,7 +78,7 @@ const Hero: React.FC = () => {
           >
             <Image
               src={heroImage}
-              alt="Koyu, sıcak tonlu bir atölye duvarının önünde alçak bir raf; rafta yan yana dizilmiş, aynı biçimde, farklı boy ve renklerde vazolar; duvara yumuşak bir ışık düşüyor"
+              alt="Ateş tuğlasından bir tezgâhta yan yana dizilmiş, aynı biçimde, farklı boy ve renklerde el yapımı vazolar: adaçayı yeşili, kum, krem, pişmiş toprak ve taş rengi; arkada fırının tuğlaları, fincanlar ve ateşi flu görünüyor"
               fill
               priority
               placeholder="blur"
@@ -99,7 +89,7 @@ const Hero: React.FC = () => {
               src={vaseShadowImage}
               alt=""
               aria-hidden="true"
-              sizes="600px"
+              sizes="300px"
               className={cn("pointer-events-none", styles.vaseShadow)}
             />
           </div>

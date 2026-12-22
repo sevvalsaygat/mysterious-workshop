@@ -13,6 +13,14 @@ export const metadata: Metadata = {
     template: `%s · ${SITE.name}`,
   },
   description: SITE.description,
+  // "./" = each page's own address, so /contact?product=… still points to /contact
+  alternates: { canonical: "./" },
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    siteName: SITE.name,
+    url: "./",
+  },
 };
 
 const RootLayout: React.FC<LayoutProps<"/">> = ({ children }) => {

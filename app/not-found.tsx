@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 
 import { Button, PageIntro } from "@app/components";
 
-export const metadata: Metadata = { title: "Sayfa bulunamadı" };
+// No canonical: a missing page has no address of its own to point to
+export const metadata: Metadata = {
+  title: "Sayfa bulunamadı",
+  alternates: { canonical: null },
+};
 
 const NotFoundPage: React.FC = () => {
   return (

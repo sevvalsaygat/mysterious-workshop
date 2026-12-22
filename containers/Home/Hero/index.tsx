@@ -47,7 +47,8 @@ const Hero: React.FC = () => {
               <Image
                 src={vaseImage}
                 alt=""
-                sizes="300px"
+                // 20.92% of the photo width (1.391 × --vs), 290px at most
+                sizes="(min-width: 1440px) 290px, 21vw"
                 className={cn("block h-auto w-full", styles.vaseImage)}
               />
             </div>
@@ -80,7 +81,9 @@ const Hero: React.FC = () => {
               src={heroImage}
               alt="Ateş tuğlasından bir tezgâhta yan yana dizilmiş, aynı biçimde, farklı boy ve renklerde el yapımı vazolar: adaçayı yeşili, kum, krem, pişmiş toprak ve taş rengi; arkada fırının tuğlaları, fincanlar ve ateşi flu görünüyor"
               fill
-              priority
+              // LCP image: preloaded and fetched before everything else
+              preload
+              fetchPriority="high"
               placeholder="blur"
               sizes="(min-width: 1440px) 1384px, 96vw"
               className="object-cover object-bottom"
@@ -89,7 +92,8 @@ const Hero: React.FC = () => {
               src={vaseShadowImage}
               alt=""
               aria-hidden="true"
-              sizes="300px"
+              // 19.46% of the photo width (1.294 × --vs), 270px at most
+              sizes="(min-width: 1440px) 270px, 20vw"
               className={cn("pointer-events-none", styles.vaseShadow)}
             />
           </div>
